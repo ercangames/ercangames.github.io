@@ -23,5 +23,17 @@
         "D6:30:DB:47:8B:22:A7:02:B5:97:15:63:74:53:9C:3A:0D:3D:ED:40:1E:D5:42:18:39:BA:8D:54:B8:F7:A3:AD"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.skylinerotors.game",
+      "sha256_cert_fingerprints": [
+        "A5:F7:F9:5C:25:09:77:94:D6:64:3C:9A:99:7C:E0:B5:03:76:AE:F0:4C:40:FD:FE:9B:0C:6A:05:15:94:E8:3F"
+      ]
+    }
   }
 ]
