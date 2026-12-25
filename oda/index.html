@@ -20,6 +20,6 @@ $('p').textContent = code ? T('Dokun, oyun açılsın ve odaya bağlan.', 'Tap t
 $('get').textContent = T('Oyunu yükle', 'Get the game');
 if (code) {
   $('c').hidden = $('go').hidden = false; $('c').textContent = code; $('go').textContent = T('Oyunu aç ve bağlan', 'Open game and join');
-  $('go').href = 'intent://oda/' + code + '#Intent;scheme=skylineaces;package=com.skylineaces.game;S.browser_fallback_url=' + encodeURIComponent($('get').href) + ';end';
+  $('go').href = 'intent://oda/' + code + '#Intent;scheme=skylineaces;S.browser_fallback_url=' + encodeURIComponent($('get').href) + ';end';
 }
 </script></body></html>
