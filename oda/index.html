@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyline Aces – Düello daveti</title>
+<meta property="og:title" content="Skyline Aces – Düello daveti"><meta property="og:description" content="Odaya bağlanmak için dokun."><meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(#1b3a5c,#0b1320);color:#e6eef5;font:16px/1.5 system-ui,sans-serif;text-align:center}
+main{padding:24px;max-width:360px;width:100%;box-sizing:border-box}img{width:112px;border-radius:24px}h1{font-size:22px;margin:16px 0 4px}p{margin:4px 0 16px;opacity:.85}
+.code{font:800 40px/1 ui-monospace,monospace;letter-spacing:.2em;padding:14px 0 14px .2em;border:2px dashed #ffb547;border-radius:12px;color:#ffb547;margin-bottom:16px}
+a{display:block;padding:15px;border-radius:12px;font-weight:700;text-decoration:none;margin-bottom:10px}.go{background:#ffb547;color:#1a1205}.get{border:1px solid #4d6a86;color:#e6eef5}
+</style></head><body><main>
+<img src="icon.png" alt=""><h1 id="h"></h1><p id="p"></p><div class="code" id="c" hidden></div>
+<a class="go" id="go" hidden></a><a class="get" id="get" href="https://play.google.com/store/apps/details?id=com.skylineaces.game"></a>
+</main><script>
+// Oda kodu # sonrasında gelir, sunucuya gitmez. Oyun yüklüyse Android çoğu zaman bu sayfayı hiç açmaz.
+const tr = /^tr/i.test(navigator.language), T = (a, b) => (tr ? a : b), $ = (i) => document.getElementById(i);
+const code = (location.hash.slice(1).toUpperCase().match(/^[A-HJKMNP-Z2-9]{5}$/) || [])[0];
+document.documentElement.lang = tr ? 'tr' : 'en';
+$('h').textContent = code ? T('Düelloya davetlisin!', 'You are invited to a duel!') : 'Skyline Aces';
+$('p').textContent = code ? T('Dokun, oyun açılsın ve odaya bağlan.', 'Tap to open the game and join the room.') : T('Davet linki eksik. Arkadaşından yeni link iste.', 'The invite link is incomplete. Ask your friend for a new one.');
+$('get').textContent = T('Oyunu yükle', 'Get the game');
+if (code) {
+  $('c').hidden = $('go').hidden = false; $('c').textContent = code; $('go').textContent = T('Oyunu aç ve bağlan', 'Open game and join');
+  $('go').href = 'intent://oda/' + code + '#Intent;scheme=skylineaces;package=com.skylineaces.game;S.browser_fallback_url=' + encodeURIComponent($('get').href) + ';end';
+}
+</script></body></html>
